@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dash Runner</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="Dash Runner - a fast endless runner in a glowing neon night city.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,600;1,800;1,900&display=swap">
+<style>
+/* VOICE: arcade poster at night, loud but tidy
+   IDEA: the neon street sign of the game's city
+   PICTURE: the neon city cover with Astro mid-run
+   COLOUR and TYPE: night violet ground, hot pink + electric cyan, sign-yellow title; Rubik italic black
+   LAYOUT: full-bleed poster hero, then bands down the street: features, runners, controls, footer */
+:root{color-scheme:dark;--bg:#120a2b;--bg2:#1b1140;--ink:#f3eeff;--mute:#b9aee0;--pink:#ff4fc8;--cyan:#2be3ff;--gold:#ffd23c;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+h2{font:italic 900 clamp(32px,5vw,52px)/1.05 Rubik,sans-serif;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 32px;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:14px;font-weight:600;text-decoration:none;border:2px solid currentColor;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(18,10,43,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font:italic 900 22px Rubik,sans-serif;text-decoration:none;color:var(--gold);letter-spacing:.5px}
+.logo b{color:var(--pink)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav ul a:hover{color:var(--cyan)}
+@media(max-width:600px){nav ul{margin:0;gap:14px;padding-bottom:10px}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">DASH <b>RUNNER</b></a>
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#runners">Runners</a></li>
+    <li><a href="#play">How to play</a></li>
+    <li><a href="#legal">Privacy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.hero{position:relative;background:#0b0620}
+.hero img.cover{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover;object-position:60% 50%}
+.hero .cap{position:relative;margin-top:-90px;padding-bottom:40px}
+.card{background:linear-gradient(160deg,rgba(43,227,255,.10),rgba(255,79,200,.12));border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:clamp(20px,3vw,32px);backdrop-filter:blur(8px);max-width:760px}
+.card h1{font:italic 900 clamp(34px,5.2vw,52px)/1.05 Rubik,sans-serif;margin:0 0 10px;text-wrap:balance}
+.card h1 span{color:var(--pink)}
+.card p{margin:0 0 22px;color:var(--mute);font-size:17px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.ctas .soon{color:var(--cyan)}
+.ctas .soon small{opacity:.8;font-weight:400}
+.ctas .gp{color:var(--gold)}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:600px){.hero .cap{margin-top:-30px}}
+</style>
+<header class="hero" id="top">
+  <img class="cover" src="cover.jpg" alt="Dash Runner: an astronaut runner on the train tracks of a neon night city">
+  <div class="wrap cap">
+    <div class="card">
+      <h1>Run the neon city. <span>Dash</span> past everything.</h1>
+      <p>Dash Runner is a fast endless runner set on the train tracks of a glowing night city. Switch lanes, jump barriers, roll under obstacles, ride a hoverboard and see how far you can go.</p>
+      <div class="ctas">
+        <span class="btn gp">Google Play <small>coming soon</small></span>
+        <span class="btn soon">Play in your browser <small>coming soon</small></span>
+      </div>
+      <p class="note">Free to play on Android phones and in the web browser. Suitable for all ages.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.feat{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.feat svg{width:44px;height:44px;margin-bottom:10px}
+.feat h3{margin:0 0 6px;font-size:19px;font-weight:600}
+.feat p{margin:0;color:var(--mute);font-size:15.5px}
+</style>
+<section class="band" id="features"><div class="wrap">
+  <h2>Everything you need for one more run</h2>
+  <p class="lead">Easy to learn in seconds, hard to put down. A short picture tutorial shows the moves on your first run.</p>
+  <div class="grid" id="feats"></div>
+</div></section>
+
+<style>
+.runners{background:linear-gradient(180deg,var(--bg) 0%,#1d0f45 100%)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center}
+.astro{position:relative;display:flex;justify-content:center}
+.astro::before{content:"";position:absolute;inset:8% 12%;border-radius:50%;background:radial-gradient(circle,rgba(255,79,200,.45),rgba(43,227,255,.15) 55%,transparent 70%)}
+.astro img{position:relative;width:min(100%,360px);height:auto;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.who{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.04)}
+.who b{display:block;font:italic 800 22px Rubik,sans-serif}
+.who span{color:var(--mute);font-size:14.5px}
+.who .p{color:var(--gold);font-weight:600;white-space:nowrap}
+@media(max-width:700px){.rgrid{grid-template-columns:minmax(0,1fr)}.roster{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band runners" id="runners"><div class="wrap rgrid">
+  <div class="astro"><img src="astro.png" alt="Astro, the astronaut runner, mid-stride"></div>
+  <div>
+    <h2>Pick your runner</h2>
+    <p class="lead">Start as Astro and unlock more runners and hoverboards with the coins you collect on the tracks.</p>
+    <div class="roster" id="roster"></div>
+  </div>
+</div></section>
+
+<style>
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.kcol{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.kcol h3{margin:0 0 12px;font-size:18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+kbd{font:600 14px Rubik,sans-serif;background:#2a1d5c;border:1px solid #4a3a8f;border-bottom-width:3px;border-radius:8px;padding:2px 9px;white-space:nowrap;color:var(--ink)}
+.row span:last-child{color:var(--mute);text-align:right}
+@media(max-width:700px){.keys{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="play"><div class="wrap">
+  <h2>How to play</h2>
+  <p class="lead">Keep running, grab coins and power-ups, and do your daily missions for bonus coins.</p>
+  <div class="keys">
+    <div class="kcol" id="kb"><h3>Keyboard</h3></div>
+    <div class="kcol" id="touch"><h3>Phone and touch</h3></div>
+  </div>
+</div></section>
+
+<style>
+.legal{background:var(--bg2);border-top:1px solid var(--line)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.lgrid article{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(0,0,0,.18)}
+.lgrid h3{margin:0 0 8px;font-size:18px;color:var(--cyan)}
+.lgrid p,.lgrid li{color:var(--mute);font-size:15.5px;margin:0 0 8px}
+.lgrid ul{margin:0;padding-left:20px}
+.upd{font-size:13px;color:#8b80b8;margin-top:18px}
+</style>
+<section class="band legal" id="legal"><div class="wrap">
+  <h2>Privacy, safety and terms</h2>
+  <p class="lead">Dash Runner is made for players of all ages, including children. The short version is below; the <a href="https://claude.ai/artifact/ApYiD4WPLWFD7SSCRubG1y">full privacy policy</a> has every detail.</p>
+  <div class="lgrid">
+    <article id="privacy">
+      <h3>Privacy</h3>
+      <ul>
+        <li>No account, no sign-in, no name, email or phone number asked in the game.</li>
+        <li>Your progress (coins, runners, settings) is saved only on your own device.</li>
+        <li>We do not sell personal data and do not share it for profit.</li>
+      </ul>
+    </article>
+    <article id="children">
+      <h3>Children and families</h3>
+      <ul>
+        <li>The Android app follows the Google Play Families Policy.</li>
+        <li>All ad requests are marked as child-directed and under the age of consent, with G-rated content only.</li>
+        <li>No personalized ads and no advertising ID are used.</li>
+        <li>The privacy links in the game sit behind a parent check.</li>
+      </ul>
+    </article>
+    <article id="ads">
+      <h3>Advertising</h3>
+      <ul>
+        <li>The Android app shows ads through Google AdMob (banner, between runs, and optional reward videos to revive or double coins).</li>
+        <li>Watching a reward video is always optional.</li>
+        <li>Web versions show ads only through the host site (CrazyGames or Playgama) and their own rules.</li>
+        <li>Our authorized ad sellers are listed in <a href="app-ads.txt">app-ads.txt</a>.</li>
+      </ul>
+    </article>
+    <article id="data-deletion">
+      <h3>Your data and deleting it</h3>
+      <ul>
+        <li>We keep no account or server data about you, so there is nothing stored with us to delete.</li>
+        <li>To delete everything the game saved, uninstall the app or clear its data in your phone's settings (web: clear the site data in your browser).</li>
+        <li>Questions or requests: email us, we reply within 30 days.</li>
+      </ul>
+    </article>
+    <article id="terms">
+      <h3>Terms of use</h3>
+      <ul>
+        <li>The game is free to play. Coins and items are in-game only and have no real-money value.</li>
+        <li>Please do not copy, resell or modify the game or its content.</li>
+        <li>The game is provided as it is; we keep improving it and may change features.</li>
+        <li>Third-party art, music and sounds are used under their licenses (see credits).</li>
+      </ul>
+    </article>
+    <article id="contact-us">
+      <h3>Contact</h3>
+      <p>Developer: Tabriz Mirzazada</p>
+      <p>Email: <a href="mailto:tebrizmirzezade777@gmail.com">tebrizmirzezade777@gmail.com</a></p>
+      <p>For privacy questions, data requests or problems with the game, write to us any time.</p>
+    </article>
+  </div>
+  <p class="upd">Last updated: December 2026.</p>
+</div></section>
+
+<style>
+footer{background:#0b0620;border-top:1px solid var(--line);padding:40px 0 28px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
+footer h3{margin:0 0 8px;font-size:16px;color:var(--gold)}
+footer p{margin:0 0 6px;color:var(--mute);font-size:15px}
+footer .small{margin-top:28px;font-size:13px;color:#8b80b8}
+</style>
+<footer id="contact"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <h3>Developer</h3>
+      <p>Tabriz Mirzazada</p>
+      <p>Email: <a href="mailto:tebrizmirzezade777@gmail.com">tebrizmirzezade777@gmail.com</a></p>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <p><a href="https://claude.ai/artifact/ApYiD4WPLWFD7SSCRubG1y">Privacy policy</a></p>
+      <p><a href="#terms">Terms of use</a> &middot; <a href="#data-deletion">Data deletion</a></p>
+      <p><a href="app-ads.txt">app-ads.txt</a></p>
+    </div>
+    <div>
+      <h3>Credits</h3>
+      <p>Music: The Cynic Project / cynicmusic.com (CC0)</p>
+      <p>Sound effects: Kenney (CC0). 3D models: Sketchfab artists (CC BY), animations: Mixamo.</p>
+    </div>
+  </div>
+  <p class="small">&copy; <span id="yr">2026</span> Tabriz Mirzazada. Dash Runner. All rights reserved.</p>
+</div></footer>
+
+<script>
+{
+  const ico = {
+    bolt:'<svg viewBox="0 0 48 48"><path d="M27 4 9 28h13l-3 16 20-26H26z" fill="#ffd23c"/></svg>',
+    board:'<svg viewBox="0 0 48 48"><rect x="4" y="20" width="40" height="9" rx="4.5" fill="#ff4fc8"/><circle cx="14" cy="34" r="4" fill="#2be3ff"/><circle cx="34" cy="34" r="4" fill="#2be3ff"/></svg>',
+    coin:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#ffd23c"/><circle cx="24" cy="24" r="12" fill="none" stroke="#b8860b" stroke-width="3"/></svg>',
+    target:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#2be3ff" stroke-width="4"/><circle cx="24" cy="24" r="9" fill="none" stroke="#ff4fc8" stroke-width="4"/><circle cx="24" cy="24" r="3" fill="#ffd23c"/></svg>',
+    city:'<svg viewBox="0 0 48 48"><rect x="6" y="18" width="12" height="26" fill="#7a5cff"/><rect x="20" y="8" width="12" height="36" fill="#ff4fc8"/><rect x="34" y="22" width="9" height="22" fill="#2be3ff"/><rect x="23" y="13" width="3" height="3" fill="#ffd23c"/><rect x="9" y="23" width="3" height="3" fill="#ffd23c"/></svg>',
+    gift:'<svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="3" fill="#ff4fc8"/><rect x="6" y="14" width="36" height="8" rx="2" fill="#2be3ff"/><rect x="22" y="14" width="4" height="28" fill="#ffd23c"/></svg>'
+  };
+  const feats = [
+    ['city','Neon night city','Race down glowing train tracks between neon signs, lit windows and a synthwave soundtrack.'],
+    ['bolt','Power-ups and dash','Coin magnet, 2x score, jetpack and super sneakers. Fill the dash meter and burst forward.'],
+    ['board','Hoverboards','Double tap to ride a hoverboard that saves you from one crash. Unlock new boards.'],
+    ['target','Daily missions','Four new missions every day: collect coins, run far, grab power-ups, jump. Claim the rewards.'],
+    ['coin','Coins and upgrades','Spend coins on new runners, boards and longer-lasting power-ups.'],
+    ['gift','Daily rewards','Come back every day for bigger prizes, and use keys to revive and keep your run going.']
+  ];
+  document.getElementById('feats').innerHTML = feats.map(([i,t,d]) =>
+    `<article class="feat">${ico[i]}<h3>${t}</h3><p>${d}</p></article>`).join('');
+
+  const roster = [
+    ['Astro','The starting runner, a small astronaut with a big helmet.','Free'],
+    ['Lily','Quick on her feet, purple pigtails flying.','750 coins'],
+    ['Remy','The classic street runner.','1000 coins'],
+    ['Robo','A blocky robot that never gets tired.','2500 coins']
+  ];
+  document.getElementById('roster').innerHTML = roster.map(([n,d,p]) =>
+    `<div class="who"><b>${n}</b><span>${d}</span><div class="p">${p}</div></div>`).join('');
+
+  const kb = [['<kbd>A</kbd> <kbd>D</kbd> or arrows','Change lane'],['<kbd>W</kbd> <kbd>Space</kbd> <kbd>&uarr;</kbd>','Jump'],['<kbd>S</kbd> <kbd>&darr;</kbd>','Roll'],['<kbd>B</kbd>','Hoverboard'],['<kbd>Shift</kbd>','Dash'],['<kbd>P</kbd>','Pause']];
+  const touch = [['Swipe left / right','Change lane'],['Swipe up','Jump'],['Swipe down','Roll'],['Double tap','Hoverboard'],['Tap DASH','Dash when full'],['Pause button','Pause']];
+  const rows = a => a.map(([k,v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join('');
+  document.getElementById('kb').insertAdjacentHTML('beforeend', rows(kb));
+  document.getElementById('touch').insertAdjacentHTML('beforeend', rows(touch));
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
