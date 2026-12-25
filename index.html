@@ -153,8 +153,9 @@ kbd{font:600 14px Rubik,sans-serif;background:#2a1d5c;border:1px solid #4a3a8f;b
     <article id="privacy">
       <h3>Privacy</h3>
       <ul>
-        <li>No account, no sign-in, no name, email or phone number asked in the game.</li>
-        <li>Your progress (coins, runners, settings) is saved only on your own device.</li>
+        <li>The game never asks for your real name, email, password or phone number. In the Google Play version, connecting a Google Play Games profile is optional.</li>
+        <li>Your progress (coins, runners, settings) is saved on your own device.</li>
+        <li>The Android game has a worldwide leaderboard: a random player ID, your nickname and your best score are stored with Unity Gaming Services. Other players can see the nickname and score.</li>
         <li>We do not sell personal data and do not share it for profit.</li>
       </ul>
     </article>
@@ -179,8 +180,8 @@ kbd{font:600 14px Rubik,sans-serif;background:#2a1d5c;border:1px solid #4a3a8f;b
     <article id="data-deletion">
       <h3>Your data and deleting it</h3>
       <ul>
-        <li>We keep no account or server data about you, so there is nothing stored with us to delete.</li>
-        <li>To delete everything the game saved, uninstall the app or clear its data in your phone's settings (web: clear the site data in your browser).</li>
+        <li>Leaderboard: email us your nickname with its tag (shown on the Scores screen) and we will delete your nickname and scores.</li>
+        <li>To delete everything the game saved on your device, uninstall the app or clear its data in your phone's settings (web: clear the site data in your browser).</li>
         <li>Questions or requests: email us, we reply within 30 days.</li>
       </ul>
     </article>
@@ -255,9 +256,9 @@ footer .small{margin-top:28px;font-size:13px;color:#8b80b8}
 
   const roster = [
     ['Astro','The starting runner, a small astronaut with a big helmet.','Free'],
-    ['Lily','Quick on her feet, purple pigtails flying.','750 coins'],
-    ['Remy','The classic street runner.','1000 coins'],
-    ['Robo','A blocky robot that never gets tired.','2500 coins']
+    ['Lily','Quick on her feet, purple pigtails flying.','5000 coins'],
+    ['Remy','The classic street runner.','6000 coins'],
+    ['Robo','A blocky robot that never gets tired.','6500 coins']
   ];
   document.getElementById('roster').innerHTML = roster.map(([n,d,p]) =>
     `<div class="who"><b>${n}</b><span>${d}</span><div class="p">${p}</div></div>`).join('');
