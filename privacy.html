@@ -46,7 +46,7 @@ th{font-weight:600}
 <li>Your game progress (coins, upgrades, settings) is saved on your device.</li>
 <li>The Android game has an optional worldwide leaderboard. For it, the game creates a random player ID and stores your nickname and best score with Unity Gaming Services. The nickname is random unless you choose to type your own; other players can see it.</li>
 <li>In the Google Play version, players aged 13 or older can choose to connect a Google Play Games profile, so their nickname and scores come back on a new phone. This is optional and never starts by itself.</li>
-<li>The Android game shows only optional video ads from Google AdMob, which you choose to watch for a reward. As an extra precaution, all ads are set to child-directed: no personalised ads and only ads rated for general audiences.</li>
+<li>The Android game shows only optional video ads from Google AdMob, which you choose to watch for a reward. Only ads rated for general audiences or suitable with parental guidance (G and PG) are requested.</li>
 <li>The game does not use the device advertising ID.</li>
 <li>Questions or deletion requests: <a href="mailto:tebrizmirzezade777@gmail.com">tebrizmirzezade777@gmail.com</a></li>
 </ul>
@@ -86,19 +86,19 @@ th{font-weight:600}
 
 <h2 id="ads">5. Advertising (Google AdMob)</h2>
 <p>The Android versions are free and show only rewarded video ads, provided by Google AdMob, a service of Google LLC. Rewarded ads are always optional: you choose to watch one to revive or to double your coins. There are no banner ads and no ads that start by themselves.</p>
-<p>Dash Runner is intended for players aged 13 and older. As an extra precaution, in case a younger child plays, every ad request is configured as follows:</p>
+<p>Dash Runner is intended for players aged 13 and older, so its ad requests are not marked as child-directed. Ad requests are configured as follows:</p>
 <ul>
-<li><strong>Child-directed treatment</strong> is turned on, as described by the U.S. Children&rsquo;s Online Privacy Protection Act (COPPA).</li>
-<li><strong>Under the age of consent</strong> treatment is turned on for users in the European Economic Area, the United Kingdom and Switzerland.</li>
-<li>Only ads rated <strong>G (general audiences)</strong> are requested.</li>
-<li>Ads are <strong>not personalised</strong> and are not based on your interests or behaviour in other apps.</li>
-<li>The game removes the Android <strong>advertising ID</strong> permission and the ad services (Privacy Sandbox) permissions, so the advertising ID is not read and no ad tracking is used.</li>
+<li>Only ads rated <strong>G (general audiences) or PG (parental guidance)</strong> are requested.</li>
+<li>If a player answers the game&rsquo;s age question with an age below 13, <strong>child-directed treatment</strong> (under the U.S. Children&rsquo;s Online Privacy Protection Act, COPPA) and <strong>under the age of consent</strong> treatment are turned on for that player, and only G-rated ads are requested.</li>
+<li>Google may choose ads based on the context (for example the game, your language and your general location) and, where you have allowed it and the law permits, personalise them. You can change your ad preferences in your Google Account settings.</li>
+<li>Game versions released before this policy date (Amazon version code 12 and earlier, Google Play version code 13 and earlier) request only child-directed, non-personalised, G-rated ads.</li>
+<li>The game removes the Android <strong>advertising ID</strong> permission and the ad services (Privacy Sandbox) permissions, so the advertising ID is not read.</li>
 </ul>
 <p>To show ads, measure them and protect against fraud, Google may still process limited technical information, such as your IP address, device type and operating system version, app version, and whether an ad was shown or tapped. Google handles this information under its own policies:</p>
 <table class="stack">
 <thead><tr><th>Provider</th><th>Purpose</th><th>Policy</th></tr></thead>
 <tbody>
-<tr><td>Google AdMob</td><td>Showing non-personalised ads, ad measurement, fraud prevention</td><td><a href="https://policies.google.com/privacy">Google Privacy Policy</a><br><a href="https://policies.google.com/technologies/partner-sites">How Google uses data from apps</a></td></tr>
+<tr><td>Google AdMob</td><td>Showing ads, ad measurement, fraud prevention</td><td><a href="https://policies.google.com/privacy">Google Privacy Policy</a><br><a href="https://policies.google.com/technologies/partner-sites">How Google uses data from apps</a></td></tr>
 <tr><td>Google User Messaging Platform</td><td>Showing and storing your ad consent choice where the law requires it</td><td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td></tr>
 </tbody>
 </table>
@@ -111,6 +111,9 @@ th{font-weight:600}
 
 <h2 id="unity">8. Game engine</h2>
 <p>Dash Runner is built with the Unity engine. Unity may receive limited technical and diagnostic information, such as device model, operating system and crash or performance data, to keep the engine working correctly. This information is handled under the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a>.</p>
+
+<h3>Update check</h3>
+<p>When the Android game starts, it checks whether a newer version is available: the Google Play version asks Google Play, and the Amazon version reads a small public file with the newest version number from this website, which is hosted by GitHub Pages. As with any web request, the host can see your IP address. No player information is sent.</p>
 
 <h2 id="web">9. Web versions</h2>
 <p>When you play Dash Runner on a web game portal such as Playgama or CrazyGames, that portal runs the website, shows its own ads and may save your progress through its own storage. The portal&rsquo;s own privacy policy applies to that website. The web versions do not use the worldwide leaderboard, and on these portals the game itself does not collect personal information.</p>
