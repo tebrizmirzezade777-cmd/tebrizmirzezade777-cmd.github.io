@@ -65,6 +65,7 @@ nav ul a:hover{color:var(--cyan)}
 .ctas .soon{color:var(--cyan)}
 .ctas .soon small{opacity:.8;font-weight:400}
 .ctas .gp{color:var(--gold)}
+.ctas .amz{color:var(--pink)}
 .note{font-size:13px;color:var(--mute);margin:14px 0 0}
 @media(max-width:600px){.hero .cap{margin-top:-30px}}
 </style>
@@ -73,8 +74,9 @@ nav ul a:hover{color:var(--cyan)}
   <div class="wrap cap">
     <div class="card">
       <h1>Run the neon city. <span>Dash</span> past everything.</h1>
-      <p>Dash Runner Turbo is a fast endless runner set on the train tracks of a glowing night city. Switch lanes, jump barriers, roll under obstacles, ride a hoverboard and see how far you can go.</p>
+      <p>Dash Runner Turbo is a fast endless runner set on the train tracks of a glowing night city. Switch lanes, jump barriers, roll under obstacles, run up ramps onto parked buses, ride a hoverboard and see how far you can go.</p>
       <div class="ctas">
+        <a class="btn amz" href="https://www.amazon.com/gp/mas/dl/android?p=com.dashrunner.game" target="_blank" rel="noopener">Get it on Amazon Appstore</a>
         <span class="btn gp">Google Play <small>coming soon</small></span>
         <span class="btn soon">Play in your browser <small>coming soon</small></span>
       </div>
@@ -245,12 +247,12 @@ footer .small{margin-top:28px;font-size:13px;color:#8b80b8}
     gift:'<svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="3" fill="#ff4fc8"/><rect x="6" y="14" width="36" height="8" rx="2" fill="#2be3ff"/><rect x="22" y="14" width="4" height="28" fill="#ffd23c"/></svg>'
   };
   const feats = [
-    ['city','Neon night city','Race down glowing train tracks between neon signs, lit windows and a synthwave soundtrack.'],
-    ['bolt','Power-ups and dash','Coin magnet, 2x score, jetpack and super sneakers. Fill the dash meter and burst forward.'],
+    ['city','Neon night city','Race down glowing train tracks between neon signs, lit windows and a synthwave soundtrack. Run through tunnels, past roadside trees and under flocks of birds.'],
+    ['bolt','Power-ups and dash','Coin magnet, 2x score, 2x speed, jetpack, super sneakers and mystery boxes. Fill the dash meter and burst forward with a shield that smashes obstacles.'],
     ['board','Hoverboards','Double tap to ride a hoverboard that saves you from one crash. Unlock new boards.'],
     ['target','Daily missions','Four new missions every day: collect coins, run far, grab power-ups, jump. Claim the rewards.'],
     ['coin','Coins and upgrades','Spend coins on new runners, boards and longer-lasting power-ups.'],
-    ['gift','Daily rewards','Come back every day for bigger prizes, and use keys to revive and keep your run going.']
+    ['gift','Daily rewards','Come back every day for bigger prizes. Watch a short optional video to revive and keep your run going.']
   ];
   document.getElementById('feats').innerHTML = feats.map(([i,t,d]) =>
     `<article class="feat">${ico[i]}<h3>${t}</h3><p>${d}</p></article>`).join('');
@@ -259,7 +261,14 @@ footer .small{margin-top:28px;font-size:13px;color:#8b80b8}
     ['Astro','The starting runner, a small astronaut with a big helmet.','Free'],
     ['Lily','Quick on her feet, purple pigtails flying.','5000 coins'],
     ['Remy','The classic street runner.','6000 coins'],
-    ['Robo','A blocky robot that never gets tired.','6500 coins']
+    ['Robo','A blocky robot that never gets tired.','6500 coins'],
+    ['Nova','A bright neon runner from the city lights.','5500 coins'],
+    ['Blaze','Fast and fiery, always first off the line.','7000 coins'],
+    ['Retro','A kid straight out of the 80s.','7500 coins'],
+    ['Carrot','A cheerful carrot on the run.','8000 coins'],
+    ['Leo and Mochi','A boy riding his fluffy dog, two friends in one run.','8500 coins'],
+    ['Taila','Swift and graceful on the tracks.','9000 coins'],
+    ['Panda','A big, friendly panda with surprising speed.','10000 coins']
   ];
   document.getElementById('roster').innerHTML = roster.map(([n,d,p]) =>
     `<div class="who"><b>${n}</b><span>${d}</span><div class="p">${p}</div></div>`).join('');
